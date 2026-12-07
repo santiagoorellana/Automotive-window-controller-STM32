@@ -43,19 +43,19 @@ PARTE 6  Punto de entrada
 ### Máquina de estados
 
 ```
-              ┌────────────────────────────┐
+              ┌────────────────────────┐
    botón UP   │                            │  botón DOWN
-   ─────────► │       WIN_MOVING_UP        │ ◄─────────
+   ───────► │       WIN_MOVING_UP        │ ◄─────────
               │                            │
-              └─────┬──────────────────────┘
-                    │ pinch / IR (solo durante UP)
-                    ▼
-              ┌─────────────┐   timeout 1,5 s
+              └─────┬──────────────────┘
+                     │ pinch / IR (solo durante UP)
+                     ▼
+              ┌───────────┐   timeout 1,5 s
               │WIN_REVERSING├──────────────────► WIN_IDLE
-              └─────────────┘
-   botón DOWN  ┌───────────────┐
-   ──────────► │WIN_MOVING_DOWN│ ── eot_bot ──► WIN_IDLE
-              └───────────────┘
+              └───────────┘
+   botón DOWN  ┌─────────────┐
+   ────────► │WIN_MOVING_DOWN │ ── eot_bot ──► WIN_IDLE
+               └─────────────┘
    T ≥ 100 °C  ─────────────► WIN_FAULT_OVERHEAT
 ```
 
